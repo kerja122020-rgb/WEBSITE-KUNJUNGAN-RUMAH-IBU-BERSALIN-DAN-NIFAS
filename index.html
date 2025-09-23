@@ -5,729 +5,1285 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checklist Kunjungan Rumah - Ibu Bersalin & Nifas</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .form-section {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4);
+        }
+        
         .checkbox-group {
             display: flex;
             gap: 1rem;
             align-items: center;
+            flex-wrap: wrap;
         }
+        
         .checkbox-item {
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
         }
-        .section-title {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        
+        .checkbox-item:hover {
+            background-color: #f1f5f9;
+        }
+        
+        .custom-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .custom-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
             color: white;
-            padding: 1rem;
-            border-radius: 0.5rem;
-            margin: 1.5rem 0 1rem 0;
-            font-weight: bold;
-            text-align: center;
+            margin-right: 16px;
+        }
+        
+        .danger-item {
+            background: linear-gradient(145deg, #fef2f2 0%, #fef7f7 100%);
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .danger-item:hover {
+            border-color: #f87171;
+            box-shadow: 0 4px 6px -1px rgba(248, 113, 113, 0.1);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+        
+        .floating-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .kf-card {
+            background: linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #bae6fd;
+        }
+        
+        .status-success {
+            background: linear-gradient(145deg, #ecfdf5 0%, #f0fdf4 100%);
+            border: 1px solid #86efac;
+            color: #166534;
+        }
+        
+        .status-error {
+            background: linear-gradient(145deg, #fef2f2 0%, #fef7f7 100%);
+            border: 1px solid #fca5a5;
+            color: #dc2626;
+        }
+        
+        .status-loading {
+            background: linear-gradient(145deg, #eff6ff 0%, #f0f9ff 100%);
+            border: 1px solid #93c5fd;
+            color: #1d4ed8;
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen py-8">
-    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl p-8">
-        <div class="text-center mb-8">
-            <h1 class="text-3xl font-bold text-gray-800 mb-2">CHECKLIST KUNJUNGAN RUMAH</h1>
-            <h2 class="text-xl text-gray-600">IBU BERSALIN & NIFAS</h2>
-            <p class="text-sm text-gray-500 mt-2">Berikan tanda centang (√) jika YA dan tanda silang (×) jika TIDAK</p>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Progress Bar -->
+    <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+    
+    <!-- Floating Header -->
+    <div class="floating-header">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="section-icon gradient-bg">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">Checklist Kunjungan Rumah</h1>
+                        <p class="text-sm text-gray-600">Ibu Bersalin & Nifas</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm text-gray-500">Progress</div>
+                    <div class="text-lg font-semibold text-blue-600" id="progressText">0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 py-8">
+        <!-- Hero Section -->
+        <div class="text-center mb-12 animate-fade-in">
+            <div class="gradient-bg rounded-3xl p-8 text-white mb-8">
+                <div class="flex justify-center mb-4">
+                    <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-baby text-3xl"></i>
+                    </div>
+                </div>
+                <h1 class="text-4xl font-bold mb-4">CHECKLIST KUNJUNGAN RUMAH</h1>
+                <h2 class="text-2xl font-semibold mb-4">IBU BERSALIN & NIFAS</h2>
+                <p class="text-lg opacity-90 max-w-2xl mx-auto">
+                    Lengkapi data di bawah ini dengan teliti. Berikan tanda centang (√) jika YA dan tanda silang (X) jika TIDAK
+                </p>
+            </div>
         </div>
 
-        <form id="checklistForm" class="space-y-6">
-            <!-- Data Dasar Ibu -->
-            <div class="section-title">Data Dasar Ibu</div>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Nama Ibu</label>
-                    <input type="text" name="namaIbu" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        <form id="checklistForm" class="space-y-8">
+            <!-- Data Kader dan Lokasi -->
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-blue-500 to-blue-600">
+                        <i class="fas fa-user-nurse"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Data Kader dan Lokasi</h3>
+                        <p class="text-gray-600">Informasi petugas dan lokasi kunjungan</p>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal Lahir</label>
-                    <input type="date" name="tanggalLahir" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-user mr-2 text-blue-500"></i>Nama Kader
+                        </label>
+                        <input type="text" name="namaKader" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" placeholder="Masukkan nama kader" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-map-marker-alt mr-2 text-green-500"></i>Nama Desa
+                        </label>
+                        <select name="namaDesa" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" required>
+                            <option value="">Pilih Desa</option>
+                            <option value="Ganra">Ganra</option>
+                            <option value="Belo">Belo</option>
+                            <option value="Enrekeng">Enrekeng</option>
+                            <option value="Lompulle">Lompulle</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-clinic-medical mr-2 text-purple-500"></i>Nama Posyandu
+                        </label>
+                        <input type="text" name="namaPosyandu" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" placeholder="Masukkan nama posyandu" required>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Kelahiran Anak Ke-</label>
-                    <input type="number" name="kelahiranKe" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            </div>
+
+            <!-- Data Ibu -->
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-pink-500 to-rose-500">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Data Ibu</h3>
+                        <p class="text-gray-600">Informasi identitas ibu</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-id-card mr-2 text-pink-500"></i>Nama Ibu
+                        </label>
+                        <input type="text" name="namaIbu" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" placeholder="Masukkan nama lengkap ibu" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-calendar-alt mr-2 text-blue-500"></i>Tanggal Lahir
+                        </label>
+                        <input type="date" name="tanggalLahir" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-baby mr-2 text-orange-500"></i>Kelahiran Anak Ke-
+                        </label>
+                        <input type="number" name="kelahiranKe" min="1" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" placeholder="1" required>
+                    </div>
                 </div>
             </div>
 
             <!-- Informasi Persalinan -->
-            <div class="section-title">Informasi Persalinan</div>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal Persalinan</label>
-                    <input type="date" name="tanggalPersalinan" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Pukul</label>
-                    <input type="time" name="pukulPersalinan" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Usia Kehamilan (Minggu)</label>
-                    <input type="number" name="usiaKehamilanMinggu" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Usia Kehamilan (Hari)</label>
-                    <input type="number" name="usiaKehamilanHari" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                </div>
-            </div>
-
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Penolong Persalinan</label>
-                <div class="grid md:grid-cols-2 gap-4">
-                    <div class="checkbox-item">
-                        <input type="radio" name="penolongPersalinan" value="Bidan" id="bidan" class="text-blue-600">
-                        <label for="bidan">Bidan</label>
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-emerald-500 to-teal-500">
+                        <i class="fas fa-heartbeat"></i>
                     </div>
-                    <div class="checkbox-item">
-                        <input type="radio" name="penolongPersalinan" value="Dokter Umum" id="dokterUmum" class="text-blue-600">
-                        <label for="dokterUmum">Dokter Umum</label>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Informasi Persalinan</h3>
+                        <p class="text-gray-600">Detail proses persalinan</p>
                     </div>
-                    <div class="checkbox-item">
-                        <input type="radio" name="penolongPersalinan" value="Dokter SpOG" id="dokterSpOG" class="text-blue-600">
-                        <label for="dokterSpOG">Dokter SpOG</label>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-calendar mr-2 text-emerald-500"></i>Tanggal Persalinan
+                        </label>
+                        <input type="date" name="tanggalPersalinan" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" required>
                     </div>
-                    <div class="checkbox-item">
-                        <input type="radio" name="penolongPersalinan" value="Lainnya" id="penolongLainnya" class="text-blue-600">
-                        <label for="penolongLainnya">Lainnya</label>
-                        <input type="text" name="penolongLainnyaSebutkan" placeholder="Sebutkan..." class="ml-2 px-2 py-1 border border-gray-300 rounded text-sm">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-clock mr-2 text-blue-500"></i>Pukul
+                        </label>
+                        <input type="time" name="pukulPersalinan" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" required>
                     </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-calendar-week mr-2 text-purple-500"></i>Usia Kehamilan (Minggu)
+                        </label>
+                        <input type="number" name="usiaKehamilanMinggu" min="0" max="50" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" placeholder="40" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-calendar-day mr-2 text-orange-500"></i>Usia Kehamilan (Hari)
+                        </label>
+                        <input type="number" name="usiaKehamilanHari" min="0" max="6" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" placeholder="0" required>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl border border-blue-200">
+                    <label class="block text-sm font-semibold text-gray-700 mb-4">
+                        <i class="fas fa-user-md mr-2 text-blue-600"></i>Penolong Persalinan
+                    </label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="penolongPersalinan" value="Bidan" id="bidan" class="text-blue-600">
+                            <label for="bidan" class="text-sm font-medium text-gray-700">Bidan</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="penolongPersalinan" value="Dokter Umum" id="dokterUmum" class="text-blue-600">
+                            <label for="dokterUmum" class="text-sm font-medium text-gray-700">Dokter Umum</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="penolongPersalinan" value="Dokter SpOG" id="dokterSpOG" class="text-blue-600">
+                            <label for="dokterSpOG" class="text-sm font-medium text-gray-700">Dokter SpOG</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="penolongPersalinan" value="Lainnya" id="penolongLainnya" class="text-blue-600">
+                            <label for="penolongLainnya" class="text-sm font-medium text-gray-700">Lainnya</label>
+                        </div>
+                    </div>
+                    <input type="text" name="penolongLainnyaSebutkan" placeholder="Sebutkan jika lainnya..." class="w-full mt-4 px-4 py-3 custom-input rounded-xl focus:outline-none">
                 </div>
             </div>
 
             <!-- Tempat Persalinan -->
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Tempat Persalinan</label>
-                <div class="grid md:grid-cols-2 gap-4">
-                    <div class="checkbox-item">
-                        <input type="radio" name="tempatPersalinan" value="Puskesmas" id="puskesmas" class="text-blue-600">
-                        <label for="puskesmas">Puskesmas</label>
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-cyan-500 to-blue-500">
+                        <i class="fas fa-hospital"></i>
                     </div>
-                    <div class="checkbox-item">
-                        <input type="radio" name="tempatPersalinan" value="Rumah Sakit" id="rumahSakit" class="text-blue-600">
-                        <label for="rumahSakit">Rumah Sakit</label>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Tempat Persalinan</h3>
+                        <p class="text-gray-600">Lokasi dimana persalinan dilakukan</p>
                     </div>
-                    <div class="checkbox-item">
-                        <input type="radio" name="tempatPersalinan" value="Klinik" id="klinik" class="text-blue-600">
-                        <label for="klinik">Klinik</label>
+                </div>
+                <div class="bg-gradient-to-r from-cyan-50 to-blue-50 p-6 rounded-xl border border-cyan-200">
+                    <div class="checkbox-group mb-4">
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="tempatPersalinan" value="Puskesmas" id="puskesmas" class="text-cyan-600">
+                            <label for="puskesmas" class="text-sm font-medium text-gray-700">Puskesmas</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="tempatPersalinan" value="Rumah Sakit" id="rumahSakit" class="text-cyan-600">
+                            <label for="rumahSakit" class="text-sm font-medium text-gray-700">Rumah Sakit</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="tempatPersalinan" value="Klinik" id="klinik" class="text-cyan-600">
+                            <label for="klinik" class="text-sm font-medium text-gray-700">Klinik</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="tempatPersalinan" value="Praktik Bidan Mandiri" id="bidanMandiri" class="text-cyan-600">
+                            <label for="bidanMandiri" class="text-sm font-medium text-gray-700">Praktik Bidan Mandiri</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="tempatPersalinan" value="Lainnya" id="tempatLainnya" class="text-cyan-600">
+                            <label for="tempatLainnya" class="text-sm font-medium text-gray-700">Lainnya</label>
+                        </div>
                     </div>
-                    <div class="checkbox-item">
-                        <input type="radio" name="tempatPersalinan" value="Praktik Bidan Mandiri" id="bidanMandiri" class="text-blue-600">
-                        <label for="bidanMandiri">Praktik Bidan Mandiri</label>
-                    </div>
-                    <div class="checkbox-item">
-                        <input type="radio" name="tempatPersalinan" value="Lainnya" id="tempatLainnya" class="text-blue-600">
-                        <label for="tempatLainnya">Lainnya</label>
-                        <input type="text" name="tempatLainnyaSebutkan" placeholder="Sebutkan..." class="ml-2 px-2 py-1 border border-gray-300 rounded text-sm">
-                    </div>
+                    <input type="text" name="tempatLainnyaSebutkan" placeholder="Sebutkan jika lainnya..." class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none">
                 </div>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Cara Persalinan</label>
-                    <div class="space-y-2">
-                        <div class="checkbox-item">
-                            <input type="radio" name="caraPersalinan" value="Normal" id="normal" class="text-blue-600">
-                            <label for="normal">Persalinan Normal</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="radio" name="caraPersalinan" value="Tindakan" id="tindakan" class="text-blue-600">
-                            <label for="tindakan">Persalinan dengan tindakan</label>
-                            <input type="text" name="tindakanSebutkan" placeholder="Sebutkan..." class="ml-2 px-2 py-1 border border-gray-300 rounded text-sm">
-                        </div>
+            <!-- Cara Persalinan -->
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-violet-500 to-purple-500">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Cara Persalinan</h3>
+                        <p class="text-gray-600">Metode persalinan yang dilakukan</p>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Keadaan Ibu Saat Melahirkan</label>
-                    <div class="space-y-2">
-                        <div class="checkbox-item">
-                            <input type="radio" name="keadaanIbu" value="Sehat" id="sehat" class="text-blue-600">
-                            <label for="sehat">Sehat</label>
+                <div class="bg-gradient-to-r from-violet-50 to-purple-50 p-6 rounded-xl border border-violet-200">
+                    <div class="checkbox-group mb-4">
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="caraPersalinan" value="Normal" id="persalinanNormal" class="text-violet-600">
+                            <label for="persalinanNormal" class="text-sm font-medium text-gray-700">Persalinan Normal</label>
                         </div>
-                        <div class="checkbox-item">
-                            <input type="radio" name="keadaanIbu" value="Sakit - Pendarahan" id="sakitPendarahan" class="text-blue-600">
-                            <label for="sakitPendarahan">Sakit - Pendarahan</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="radio" name="keadaanIbu" value="Sakit - Demam" id="sakitDemam" class="text-blue-600">
-                            <label for="sakitDemam">Sakit - Demam</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="radio" name="keadaanIbu" value="Sakit - Kejang" id="sakitKejang" class="text-blue-600">
-                            <label for="sakitKejang">Sakit - Kejang</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="radio" name="keadaanIbu" value="Sakit - Lokhia Berbau" id="sakitLokhia" class="text-blue-600">
-                            <label for="sakitLokhia">Sakit - Lokhia Berbau</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="radio" name="keadaanIbu" value="Sakit - Lain-lain" id="sakitLainnya" class="text-blue-600">
-                            <label for="sakitLainnya">Sakit - Lain-lain</label>
-                            <input type="text" name="keadaanIbuLainnya" placeholder="Sebutkan..." class="ml-2 px-2 py-1 border border-gray-300 rounded text-sm" style="display: none;">
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="caraPersalinan" value="Dengan Tindakan" id="persalinanTindakan" class="text-violet-600">
+                            <label for="persalinanTindakan" class="text-sm font-medium text-gray-700">Persalinan dengan Tindakan</label>
                         </div>
                     </div>
+                    <input type="text" name="tindakanSebutkan" placeholder="Sebutkan tindakan jika ada..." class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none">
                 </div>
             </div>
 
-            <!-- Riwayat IMD -->
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Riwayat Inisiasi Menyusu Dini (IMD)</label>
-                <div class="checkbox-group">
-                    <div class="checkbox-item">
-                        <input type="radio" name="imd" value="Ya" id="imdYa" class="text-blue-600">
-                        <label for="imdYa">✓ Ya</label>
+            <!-- Keadaan Ibu -->
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-red-500 to-pink-500">
+                        <i class="fas fa-heart-pulse"></i>
                     </div>
-                    <div class="checkbox-item">
-                        <input type="radio" name="imd" value="Tidak" id="imdTidak" class="text-blue-600">
-                        <label for="imdTidak">✗ Tidak</label>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Keadaan Ibu Saat Melahirkan</h3>
+                        <p class="text-gray-600">Kondisi kesehatan ibu saat persalinan</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-r from-red-50 to-pink-50 p-6 rounded-xl border border-red-200">
+                    <div class="checkbox-group mb-4">
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="keadaanIbu" value="Sehat" id="ibuSehat" class="text-green-600">
+                            <label for="ibuSehat" class="text-sm font-medium text-gray-700">
+                                <i class="fas fa-check-circle mr-2 text-green-500"></i>Sehat
+                            </label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="keadaanIbu" value="Sakit" id="ibuSakit" class="text-red-600">
+                            <label for="ibuSakit" class="text-sm font-medium text-gray-700">
+                                <i class="fas fa-exclamation-triangle mr-2 text-red-500"></i>Sakit
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="checkbox" name="sakitJenis" value="Pendarahan" id="pendarahan" class="text-red-600">
+                            <label for="pendarahan" class="text-sm font-medium text-gray-700">Pendarahan</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="checkbox" name="sakitJenis" value="Demam" id="demam" class="text-red-600">
+                            <label for="demam" class="text-sm font-medium text-gray-700">Demam</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="checkbox" name="sakitJenis" value="Kejang" id="kejang" class="text-red-600">
+                            <label for="kejang" class="text-sm font-medium text-gray-700">Kejang</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="checkbox" name="sakitJenis" value="Lokhia Berbau" id="lokhiaBerbau" class="text-red-600">
+                            <label for="lokhiaBerbau" class="text-sm font-medium text-gray-700">Lokhia Berbau</label>
+                        </div>
+                    </div>
+                    <input type="text" name="sakitLainnya" placeholder="Lain-lain..." class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none">
+                </div>
+            </div>
+
+            <!-- IMD -->
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-amber-500 to-orange-500">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Inisiasi Menyusu Dini (IMD)</h3>
+                        <p class="text-gray-600">Riwayat pelaksanaan IMD</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-6 rounded-xl border border-amber-200">
+                    <div class="checkbox-group">
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="imd" value="Ya" id="imdYa" class="text-green-600">
+                            <label for="imdYa" class="text-sm font-medium text-gray-700">
+                                <i class="fas fa-check mr-2 text-green-500"></i>Ya, dilakukan IMD
+                            </label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="imd" value="Tidak" id="imdTidak" class="text-red-600">
+                            <label for="imdTidak" class="text-sm font-medium text-gray-700">
+                                <i class="fas fa-times mr-2 text-red-500"></i>Tidak dilakukan IMD
+                            </label>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Kunjungan -->
-            <div class="section-title">Data Kunjungan</div>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Kunjungan Tanggal</label>
-                    <input type="date" name="kunjunganTanggal" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-indigo-500 to-blue-600">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Kunjungan</h3>
+                        <p class="text-gray-600">Informasi kunjungan dan pemantauan</p>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Pemantauan Suhu Tubuh</label>
-                    <div class="checkbox-group">
-                        <div class="checkbox-item">
-                            <input type="radio" name="suhuTubuh" value="<37.5" id="suhuNormal" class="text-blue-600">
-                            <label for="suhuNormal">&lt;37,5°C</label>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-calendar mr-2 text-indigo-500"></i>Tanggal Kunjungan
+                        </label>
+                        <input type="date" name="tanggalKunjungan" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-thermometer-half mr-2 text-red-500"></i>Pemantauan Suhu Tubuh
+                        </label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item bg-green-50 rounded-lg border border-green-200">
+                                <input type="radio" name="suhuTubuh" value="<37,5°C" id="suhuNormal" class="text-green-600">
+                                <label for="suhuNormal" class="text-sm font-medium text-gray-700">
+                                    <i class="fas fa-check-circle mr-2 text-green-500"></i>&lt;37,5°C (Normal)
+                                </label>
+                            </div>
+                            <div class="checkbox-item bg-red-50 rounded-lg border border-red-200">
+                                <input type="radio" name="suhuTubuh" value=">37,5°C" id="suhuTinggi" class="text-red-600">
+                                <label for="suhuTinggi" class="text-sm font-medium text-gray-700">
+                                    <i class="fas fa-exclamation-triangle mr-2 text-red-500"></i>&gt;37,5°C (Demam)
+                                </label>
+                            </div>
                         </div>
-                        <div class="checkbox-item">
-                            <input type="radio" name="suhuTubuh" value=">37.5" id="suhuTinggi" class="text-blue-600">
-                            <label for="suhuTinggi">&gt;37,5°C</label>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-indigo-50 to-blue-50 p-6 rounded-xl border border-indigo-200">
+                    <label class="block text-sm font-semibold text-gray-700 mb-4">
+                        <i class="fas fa-book mr-2 text-indigo-600"></i>Ada Buku KIA
+                    </label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="bukuKIA" value="Ada" id="bukuKIAAda" class="text-green-600">
+                            <label for="bukuKIAAda" class="text-sm font-medium text-gray-700">
+                                <i class="fas fa-check mr-2 text-green-500"></i>Ada
+                            </label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="bukuKIA" value="Tidak" id="bukuKIATidak" class="text-red-600">
+                            <label for="bukuKIATidak" class="text-sm font-medium text-gray-700">
+                                <i class="fas fa-times mr-2 text-red-500"></i>Tidak Ada
+                            </label>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Ada Buku KIA</label>
-                <div class="checkbox-group">
-                    <div class="checkbox-item">
-                        <input type="radio" name="bukuKIA" value="Ada" id="kiaAda" class="text-blue-600">
-                        <label for="kiaAda">✓ Ada</label>
+            <!-- Pemeriksaan KF -->
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-teal-500 to-cyan-500">
+                        <i class="fas fa-stethoscope"></i>
                     </div>
-                    <div class="checkbox-item">
-                        <input type="radio" name="bukuKIA" value="Tidak" id="kiaTidak" class="text-blue-600">
-                        <label for="kiaTidak">✗ Tidak</label>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Pemeriksaan Kesehatan Pasca Persalinan</h3>
+                        <p class="text-gray-600">Jadwal pemeriksaan KF1, KF2, KF3, dan KF4</p>
+                    </div>
+                </div>
+                
+                <!-- KF1 -->
+                <div class="kf-card p-6 rounded-xl border mb-4">
+                    <h4 class="font-bold text-gray-700 mb-4 flex items-center">
+                        <span class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3">1</span>
+                        KF1 (6 Jam - 48 Jam)
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="date" name="kf1Tanggal" placeholder="Tanggal" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
+                        <input type="text" name="kf1Tempat" placeholder="Tempat pemeriksaan" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
+                        <input type="text" name="kf1Petugas" placeholder="Nama petugas" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- KF2 -->
+                <div class="kf-card p-6 rounded-xl border mb-4">
+                    <h4 class="font-bold text-gray-700 mb-4 flex items-center">
+                        <span class="bg-green-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3">2</span>
+                        KF2 (3 Hari - 7 Hari Pasca Persalinan)
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="date" name="kf2Tanggal" placeholder="Tanggal" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
+                        <input type="text" name="kf2Tempat" placeholder="Tempat pemeriksaan" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
+                        <input type="text" name="kf2Petugas" placeholder="Nama petugas" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- KF3 -->
+                <div class="kf-card p-6 rounded-xl border mb-4">
+                    <h4 class="font-bold text-gray-700 mb-4 flex items-center">
+                        <span class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3">3</span>
+                        KF3 (8-28 Hari Pasca Persalinan)
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="date" name="kf3Tanggal" placeholder="Tanggal" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
+                        <input type="text" name="kf3Tempat" placeholder="Tempat pemeriksaan" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
+                        <input type="text" name="kf3Petugas" placeholder="Nama petugas" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- KF4 -->
+                <div class="kf-card p-6 rounded-xl border">
+                    <h4 class="font-bold text-gray-700 mb-4 flex items-center">
+                        <span class="bg-purple-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3">4</span>
+                        KF4 (29-42 Hari Pasca Persalinan)
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="date" name="kf4Tanggal" placeholder="Tanggal" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
+                        <input type="text" name="kf4Tempat" placeholder="Tempat pemeriksaan" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
+                        <input type="text" name="kf4Petugas" placeholder="Nama petugas" class="px-4 py-3 custom-input rounded-xl focus:outline-none">
                     </div>
                 </div>
             </div>
 
-            <!-- Pemeriksaan Kesehatan -->
-            <div class="section-title">Pemeriksaan Kesehatan Pasca Persalinan</div>
-            <div class="space-y-4">
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <h4 class="font-medium text-gray-700 mb-3">KF1 (6 Jam - 48 Jam)</h4>
-                    <div class="grid md:grid-cols-3 gap-4">
-                        <input type="date" name="kf1Tanggal" placeholder="Tanggal" class="px-3 py-2 border border-gray-300 rounded-lg">
-                        <input type="text" name="kf1Tempat" placeholder="Tempat" class="px-3 py-2 border border-gray-300 rounded-lg">
-                        <input type="text" name="kf1Petugas" placeholder="Petugas" class="px-3 py-2 border border-gray-300 rounded-lg">
+            <!-- Isi Piringku -->
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-green-500 to-emerald-500">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Isi Piringku Ibu Menyusui</h3>
+                        <p class="text-gray-600">Penilaian gizi ibu menyusui</p>
                     </div>
                 </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <h4 class="font-medium text-gray-700 mb-3">KF2 (3 Hari - 7 Hari Pasca Persalinan)</h4>
-                    <div class="grid md:grid-cols-3 gap-4">
-                        <input type="date" name="kf2Tanggal" placeholder="Tanggal" class="px-3 py-2 border border-gray-300 rounded-lg">
-                        <input type="text" name="kf2Tempat" placeholder="Tempat" class="px-3 py-2 border border-gray-300 rounded-lg">
-                        <input type="text" name="kf2Petugas" placeholder="Petugas" class="px-3 py-2 border border-gray-300 rounded-lg">
-                    </div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <h4 class="font-medium text-gray-700 mb-3">KF3 (8-28 Hari Pasca Persalinan)</h4>
-                    <div class="grid md:grid-cols-3 gap-4">
-                        <input type="date" name="kf3Tanggal" placeholder="Tanggal" class="px-3 py-2 border border-gray-300 rounded-lg">
-                        <input type="text" name="kf3Tempat" placeholder="Tempat" class="px-3 py-2 border border-gray-300 rounded-lg">
-                        <input type="text" name="kf3Petugas" placeholder="Petugas" class="px-3 py-2 border border-gray-300 rounded-lg">
-                    </div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <h4 class="font-medium text-gray-700 mb-3">KF4 (29-42 Hari Pasca Persalinan)</h4>
-                    <div class="grid md:grid-cols-3 gap-4">
-                        <input type="date" name="kf4Tanggal" placeholder="Tanggal" class="px-3 py-2 border border-gray-300 rounded-lg">
-                        <input type="text" name="kf4Tempat" placeholder="Tempat" class="px-3 py-2 border border-gray-300 rounded-lg">
-                        <input type="text" name="kf4Petugas" placeholder="Petugas" class="px-3 py-2 border border-gray-300 rounded-lg">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Nutrisi dan Vitamin -->
-            <div class="section-title">Nutrisi dan Vitamin</div>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Isi Piringku Ibu Menyusui</label>
+                <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl border border-green-200">
                     <div class="checkbox-group">
-                        <div class="checkbox-item">
-                            <input type="radio" name="isiPiringku" value="Sesuai" id="piringSesuai" class="text-blue-600">
-                            <label for="piringSesuai">✓ Sesuai</label>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="isiPiringku" value="Sesuai" id="isiPiringkuSesuai" class="text-green-600">
+                            <label for="isiPiringkuSesuai" class="text-sm font-medium text-gray-700">
+                                <i class="fas fa-check-circle mr-2 text-green-500"></i>Sesuai Pedoman
+                            </label>
                         </div>
-                        <div class="checkbox-item">
-                            <input type="radio" name="isiPiringku" value="Tidak" id="piringTidak" class="text-blue-600">
-                            <label for="piringTidak">✗ Tidak</label>
-                        </div>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Menyusui</label>
-                    <div class="checkbox-group">
-                        <div class="checkbox-item">
-                            <input type="radio" name="menyusui" value="Ya" id="menyusuiYa" class="text-blue-600">
-                            <label for="menyusuiYa">✓ Ya</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="radio" name="menyusui" value="Tidak" id="menyusuiTidak" class="text-blue-600">
-                            <label for="menyusuiTidak">✗ Tidak</label>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="isiPiringku" value="Tidak" id="isiPiringkuTidak" class="text-red-600">
+                            <label for="isiPiringkuTidak" class="text-sm font-medium text-gray-700">
+                                <i class="fas fa-times-circle mr-2 text-red-500"></i>Tidak Sesuai
+                            </label>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Kapsul Vitamin A - Ada</label>
-                    <div class="checkbox-group">
-                        <div class="checkbox-item">
-                            <input type="radio" name="vitaminAAda" value="Ada" id="vitAda" class="text-blue-600">
-                            <label for="vitAda">✓ Ada</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="radio" name="vitaminAAda" value="Tidak" id="vitTidak" class="text-blue-600">
-                            <label for="vitTidak">✗ Tidak</label>
-                        </div>
+            <!-- Vitamin A -->
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-yellow-500 to-amber-500">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Kapsul Vitamin A</h3>
+                        <p class="text-gray-600">Pemberian vitamin A untuk ibu nifas</p>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Waktu Minum Vitamin A</label>
-                    <input type="date" name="vitaminATanggal" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-r from-yellow-50 to-amber-50 p-6 rounded-xl border border-yellow-200">
+                        <label class="block text-sm font-semibold text-gray-700 mb-4">Status Vitamin A</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                                <input type="radio" name="vitaminA" value="Ada" id="vitaminAAda" class="text-green-600">
+                                <label for="vitaminAAda" class="text-sm font-medium text-gray-700">
+                                    <i class="fas fa-check mr-2 text-green-500"></i>Sudah Diberikan
+                                </label>
+                            </div>
+                            <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                                <input type="radio" name="vitaminA" value="Tidak" id="vitaminATidak" class="text-red-600">
+                                <label for="vitaminATidak" class="text-sm font-medium text-gray-700">
+                                    <i class="fas fa-times mr-2 text-red-500"></i>Belum Diberikan
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-calendar mr-2 text-yellow-500"></i>Waktu Pemberian
+                        </label>
+                        <input type="date" name="vitaminATanggal" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menyusui -->
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-pink-500 to-rose-500">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Status Menyusui</h3>
+                        <p class="text-gray-600">Kondisi pemberian ASI</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-r from-pink-50 to-rose-50 p-6 rounded-xl border border-pink-200">
+                    <div class="checkbox-group">
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="menyusui" value="Ya" id="menyusuiYa" class="text-green-600">
+                            <label for="menyusuiYa" class="text-sm font-medium text-gray-700">
+                                <i class="fas fa-check-circle mr-2 text-green-500"></i>Ya, Menyusui
+                            </label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="menyusui" value="Tidak" id="menyusuiTidak" class="text-red-600">
+                            <label for="menyusuiTidak" class="text-sm font-medium text-gray-700">
+                                <i class="fas fa-times-circle mr-2 text-red-500"></i>Tidak Menyusui
+                            </label>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- KB Pasca Persalinan -->
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">KB Pasca Persalinan</label>
-                <div class="grid md:grid-cols-3 gap-4">
-                    <div class="checkbox-item">
-                        <input type="checkbox" name="kb" value="Pil" id="kbPil" class="text-blue-600">
-                        <label for="kbPil">Pil</label>
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-indigo-500 to-purple-500">
+                        <i class="fas fa-shield-alt"></i>
                     </div>
-                    <div class="checkbox-item">
-                        <input type="checkbox" name="kb" value="Kondom" id="kbKondom" class="text-blue-600">
-                        <label for="kbKondom">Kondom</label>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">KB Pasca Persalinan</h3>
+                        <p class="text-gray-600">Metode kontrasepsi yang digunakan</p>
                     </div>
-                    <div class="checkbox-item">
-                        <input type="checkbox" name="kb" value="Suntik" id="kbSuntik" class="text-blue-600">
-                        <label for="kbSuntik">Suntik</label>
-                    </div>
-                    <div class="checkbox-item">
-                        <input type="checkbox" name="kb" value="Implan" id="kbImplan" class="text-blue-600">
-                        <label for="kbImplan">Implan/Susuk</label>
-                    </div>
-                    <div class="checkbox-item">
-                        <input type="checkbox" name="kb" value="Lainnya" id="kbLainnya" class="text-blue-600">
-                        <label for="kbLainnya">Tidak BerKB</label>
+                </div>
+                <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-xl border border-indigo-200">
+                    <div class="checkbox-group">
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="kbPasca" value="Pil" id="kbPil" class="text-indigo-600">
+                            <label for="kbPil" class="text-sm font-medium text-gray-700">Pil KB</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="kbPasca" value="Kondom" id="kbKondom" class="text-indigo-600">
+                            <label for="kbKondom" class="text-sm font-medium text-gray-700">Kondom</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="kbPasca" value="Suntik" id="kbSuntik" class="text-indigo-600">
+                            <label for="kbSuntik" class="text-sm font-medium text-gray-700">Suntik KB</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="kbPasca" value="Implan/Susuk" id="kbImplan" class="text-indigo-600">
+                            <label for="kbImplan" class="text-sm font-medium text-gray-700">Implan/Susuk</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="kbPasca" value="Tidak Menggunakan" id="kbTidakMenggunakan" class="text-red-600">
+                            <label for="kbTidakMenggunakan" class="text-sm font-medium text-gray-700">Tidak Menggunakan</label>
+                        </div>
+                        <div class="checkbox-item bg-white rounded-lg border border-gray-200">
+                            <input type="radio" name="kbPasca" value="Lainnya" id="kbLainnya" class="text-indigo-600">
+                            <label for="kbLainnya" class="text-sm font-medium text-gray-700">Lainnya</label>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Skrining Kesehatan Jiwa -->
-            <div class="section-title">Skrining Kesehatan Jiwa</div>
-            <div class="grid md:grid-cols-3 gap-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal</label>
-                    <input type="date" name="skriningTanggal" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-teal-500 to-green-500">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Skrining Kesehatan Jiwa</h3>
+                        <p class="text-gray-600">Pemeriksaan kondisi mental ibu</p>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Tempat</label>
-                    <input type="text" name="skriningTempat" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Petugas</label>
-                    <input type="text" name="skriningPetugas" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-calendar mr-2 text-teal-500"></i>Tanggal Skrining
+                        </label>
+                        <input type="date" name="skriningTanggal" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-map-marker-alt mr-2 text-green-500"></i>Tempat
+                        </label>
+                        <input type="text" name="skriningTempat" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" placeholder="Lokasi skrining">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-user-md mr-2 text-blue-500"></i>Petugas
+                        </label>
+                        <input type="text" name="skriningPetugas" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none" placeholder="Nama petugas">
+                    </div>
                 </div>
             </div>
 
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Pemberian Edukasi / Kunjungan Nakes</label>
-                <input type="date" name="edukasiTanggal" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <!-- Pemberian Edukasi -->
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-blue-500 to-indigo-500">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Pemberian Edukasi</h3>
+                        <p class="text-gray-600">Kunjungan dan edukasi dari tenaga kesehatan</p>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-3">
+                        <i class="fas fa-calendar mr-2 text-blue-500"></i>Tanggal Edukasi
+                    </label>
+                    <input type="date" name="edukasiTanggal" class="w-full px-4 py-3 custom-input rounded-xl focus:outline-none">
+                </div>
             </div>
 
             <!-- Tanda Bahaya -->
-            <div class="section-title">Tanda Bahaya Setelah Bersalin</div>
-            <div class="space-y-4">
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Demam</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="demam" value="Ya" id="demamYa" class="text-blue-600">
-                                <label for="demamYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="demam" value="Tidak" id="demamTidak" class="text-blue-600">
-                                <label for="demamTidak">✗ Tidak</label>
-                            </div>
-                        </div>
+            <div class="form-section card-hover animate-fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="section-icon bg-gradient-to-r from-red-500 to-rose-500">
+                        <i class="fas fa-exclamation-triangle"></i>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Gangguan Psikologis</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="gangguanPsikologis" value="Ya" id="psikologisYa" class="text-blue-600">
-                                <label for="psikologisYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="gangguanPsikologis" value="Tidak" id="psikologisTidak" class="text-blue-600">
-                                <label for="psikologisTidak">✗ Tidak</label>
-                            </div>
-                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Tanda Bahaya Setelah Bersalin</h3>
+                        <p class="text-gray-600">Deteksi dini komplikasi pasca persalinan</p>
                     </div>
                 </div>
+                
+                <div class="space-y-3">
+                    <!-- Demam -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">a</span>
+                                Demam
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaDemam" value="Ya" id="demamYa" class="text-red-600">
+                                    <label for="demamYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaDemam" value="Tidak" id="demamTidak" class="text-green-600">
+                                    <label for="demamTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Gangguan BAK</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="gangguanBAK" value="Ya" id="bakYa" class="text-blue-600">
-                                <label for="bakYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="gangguanBAK" value="Tidak" id="bakTidak" class="text-blue-600">
-                                <label for="bakTidak">✗ Tidak</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Gangguan Nafas</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="gangguanNafas" value="Ya" id="nafasYa" class="text-blue-600">
-                                <label for="nafasYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="gangguanNafas" value="Tidak" id="nafasTidak" class="text-blue-600">
-                                <label for="nafasTidak">✗ Tidak</label>
+                    <!-- Gangguan Psikologis -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">b</span>
+                                Gangguan Psikologis (Bersalah, Menangis, Kehilangan Minat, Gelisah, Gangguan Tidur/Konsentrasi)
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaPsikologis" value="Ya" id="psikologisYa" class="text-red-600">
+                                    <label for="psikologisYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaPsikologis" value="Tidak" id="psikologisTidak" class="text-green-600">
+                                    <label for="psikologisTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Masalah Payudara</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="masalahPayudara" value="Ya" id="payudaraYa" class="text-blue-600">
-                                <label for="payudaraYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="masalahPayudara" value="Tidak" id="payudaraTidak" class="text-blue-600">
-                                <label for="payudaraTidak">✗ Tidak</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Sakit Kepala</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="sakitKepala" value="Ya" id="kepalaYa" class="text-blue-600">
-                                <label for="kepalaYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="sakitKepala" value="Tidak" id="kepalaTidak" class="text-blue-600">
-                                <label for="kepalaTidak">✗ Tidak</label>
+                    <!-- Gangguan BAK -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">c</span>
+                                Gangguan BAK (Tidak Bisa, Sedikit Tapi Sering, Panas, Nyeri Panggul, Keluar Tanpa Disadari)
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaBAK" value="Ya" id="bakYa" class="text-red-600">
+                                    <label for="bakYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaBAK" value="Tidak" id="bakTidak" class="text-green-600">
+                                    <label for="bakTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Pendarahan</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="pendarahan" value="Ya" id="pendarahanYa" class="text-blue-600">
-                                <label for="pendarahanYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="pendarahan" value="Tidak" id="pendarahanTidak" class="text-blue-600">
-                                <label for="pendarahanTidak">✗ Tidak</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Area Kelamin Bengkak/Nyeri</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="kelaminBengkak" value="Ya" id="kelaminYa" class="text-blue-600">
-                                <label for="kelaminYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="kelaminBengkak" value="Tidak" id="kelaminTidak" class="text-blue-600">
-                                <label for="kelaminTidak">✗ Tidak</label>
+                    <!-- Gangguan Nafas -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">d</span>
+                                Gangguan Nafas (Pendek, Terengah-engah, Dangkal + Nyeri Dada, Berat, Batuk >2 Minggu)
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaNafas" value="Ya" id="nafasYa" class="text-red-600">
+                                    <label for="nafasYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaNafas" value="Tidak" id="nafasTidak" class="text-green-600">
+                                    <label for="nafasTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Pandangan Kabur</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="pandanganKabur" value="Ya" id="kaburYa" class="text-blue-600">
-                                <label for="kaburYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="pandanganKabur" value="Tidak" id="kaburTidak" class="text-blue-600">
-                                <label for="kaburTidak">✗ Tidak</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Darah Nifas Berbau</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="darahNifas" value="Ya" id="nifasYa" class="text-blue-600">
-                                <label for="nifasYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="darahNifas" value="Tidak" id="nifasTidak" class="text-blue-600">
-                                <label for="nifasTidak">✗ Tidak</label>
+                    <!-- Gangguan Payudara -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">e</span>
+                                Gangguan Payudara (Bengkak Merah + Nyeri, Benjolan + Nyeri, Keluhan Menyusui)
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaPayudara" value="Ya" id="payudaraYa" class="text-red-600">
+                                    <label for="payudaraYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaPayudara" value="Tidak" id="payudaraTidak" class="text-green-600">
+                                    <label for="payudaraTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Keputihan Berlebih</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="keputihan" value="Ya" id="keputihanYa" class="text-blue-600">
-                                <label for="keputihanYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="keputihan" value="Tidak" id="keputihanTidak" class="text-blue-600">
-                                <label for="keputihanTidak">✗ Tidak</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Jantung Berdebar</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="jantungBerdebar" value="Ya" id="jantungYa" class="text-blue-600">
-                                <label for="jantungYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="jantungBerdebar" value="Tidak" id="jantungTidak" class="text-blue-600">
-                                <label for="jantungTidak">✗ Tidak</label>
+                    <!-- Sakit Kepala -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">f</span>
+                                Sakit Kepala
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaSakitKepala" value="Ya" id="sakitKepalaYa" class="text-red-600">
+                                    <label for="sakitKepalaYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaSakitKepala" value="Tidak" id="sakitKepalaTidak" class="text-green-600">
+                                    <label for="sakitKepalaTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Mengingatkan Periksa ke Pustu/Fasyankes</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" name="mengingatkanPeriksa" value="Ya" id="periksaYa" class="text-blue-600">
-                                <label for="periksaYa">✓ Ya</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="mengingatkanPeriksa" value="Tidak" id="periksaTidak" class="text-blue-600">
-                                <label for="periksaTidak">✗ Tidak</label>
+                    <!-- Pendarahan -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">g</span>
+                                Pendarahan (Pembalut Basah Dalam 5 Menit)
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaPendarahan" value="Ya" id="pendarahanYa" class="text-red-600">
+                                    <label for="pendarahanYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaPendarahan" value="Tidak" id="pendarahanTidak" class="text-green-600">
+                                    <label for="pendarahanTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal Melapor ke Nakes</label>
-                        <input type="date" name="melaporKeNakes" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+
+                    <!-- Area Kelamin -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">h</span>
+                                Area Kelamin (Bengkak, Nyeri, Luka Terbuka)
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaKelamin" value="Ya" id="kelaminYa" class="text-red-600">
+                                    <label for="kelaminYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaKelamin" value="Tidak" id="kelaminTidak" class="text-green-600">
+                                    <label for="kelaminTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keluar Cairan -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">i</span>
+                                Keluar Cairan dari Jalan Lahir
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaCairan" value="Ya" id="cairanYa" class="text-red-600">
+                                    <label for="cairanYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaCairan" value="Tidak" id="cairanTidak" class="text-green-600">
+                                    <label for="cairanTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pandangan Kabur -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">j</span>
+                                Pandangan Kabur
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaPandangan" value="Ya" id="pandanganYa" class="text-red-600">
+                                    <label for="pandanganYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaPandangan" value="Tidak" id="pandanganTidak" class="text-green-600">
+                                    <label for="pandanganTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Darah Nifas -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">k</span>
+                                Darah Nifas (Berbau, Mengalir, Nyeri Perut Bawah)
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaNifas" value="Ya" id="nifasYa" class="text-red-600">
+                                    <label for="nifasYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaNifas" value="Tidak" id="nifasTidak" class="text-green-600">
+                                    <label for="nifasTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keputihan -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">l</span>
+                                Keputihan (Berlebih, Berwarna, Berbau)
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaKeputihan" value="Ya" id="keputihanYa" class="text-red-600">
+                                    <label for="keputihanYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaKeputihan" value="Tidak" id="keputihanTidak" class="text-green-600">
+                                    <label for="keputihanTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Jantung Berdebar -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-red-100 text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">m</span>
+                                Jantung Berdebar
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaJantung" value="Ya" id="jantungYa" class="text-red-600">
+                                    <label for="jantungYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaJantung" value="Tidak" id="jantungTidak" class="text-green-600">
+                                    <label for="jantungTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mengingatkan Periksa -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-blue-100 text-blue-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">n</span>
+                                Mengingatkan Periksa Ke Pustu/Fasyankes
+                            </span>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaMengingatkan" value="Ya" id="mengingatkanYa" class="text-green-600">
+                                    <label for="mengingatkanYa" class="text-sm text-gray-700">Ya</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" name="tandaBahayaMengingatkan" value="Tidak" id="mengingatkanTidak" class="text-red-600">
+                                    <label for="mengingatkanTidak" class="text-sm text-gray-700">Tidak</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Melapor Ke Nakes -->
+                    <div class="danger-item">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 flex items-center">
+                                <span class="bg-blue-100 text-blue-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3">o</span>
+                                Melapor Ke Nakes
+                            </span>
+                            <div class="flex-1 ml-4">
+                                <input type="date" name="melaporTanggal" class="w-full px-4 py-2 custom-input rounded-lg focus:outline-none">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Submit Button -->
             <div class="text-center pt-8">
-                <button type="submit" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg transform transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-300">
-                    📋 Kirim Data ke Spreadsheet
+                <button type="submit" class="submit-btn text-white font-bold py-4 px-12 rounded-2xl shadow-2xl transition duration-300 ease-in-out transform hover:scale-105 flex items-center mx-auto">
+                    <i class="fas fa-paper-plane mr-3"></i>
+                    Kirim Data ke Spreadsheet
                 </button>
             </div>
         </form>
 
         <!-- Status Message -->
-        <div id="statusMessage" class="mt-6 p-4 rounded-lg hidden"></div>
+        <div id="statusMessage" class="mt-8 p-6 rounded-2xl hidden">
+            <div class="flex items-center justify-center">
+                <div id="statusIcon" class="mr-4 text-2xl"></div>
+                <p id="statusText" class="text-center font-semibold text-lg"></p>
+            </div>
+        </div>
     </div>
 
     <script>
-        // Google Apps Script Web App URL - URL Web App Anda
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzxFq5WbPeC3mc7i-xAQKPfl-s59W5fkCVchU62xhhUuvz1tcFYH-bGUwuhIbhZEGrI/exec';
+        // Google Apps Script Web App URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwNFXewsGR2jqO5SLTolUfZmN2Jr8pVjVwYBumyUTR-Hqvjr5tBoW1sG0ELz5vc7YPyQw/exec';
 
+        // Progress tracking
+        function updateProgress() {
+            const form = document.getElementById('checklistForm');
+            const requiredFields = form.querySelectorAll('[required]');
+            const filledFields = Array.from(requiredFields).filter(field => field.value.trim() !== '');
+            const progress = Math.round((filledFields.length / requiredFields.length) * 100);
+            
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = progress + '%';
+        }
+
+        // Add event listeners to all form inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('checklistForm');
+            const inputs = form.querySelectorAll('input, select, textarea');
+            
+            inputs.forEach(input => {
+                input.addEventListener('input', updateProgress);
+                input.addEventListener('change', updateProgress);
+            });
+            
+            // Initial progress update
+            updateProgress();
+        });
+
+        // Form submission
         document.getElementById('checklistForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
-            const statusDiv = document.getElementById('statusMessage');
-            statusDiv.className = 'mt-6 p-4 rounded-lg bg-blue-100 text-blue-800';
-            statusDiv.textContent = '📤 Mengirim data ke spreadsheet...';
-            statusDiv.classList.remove('hidden');
-
-            // Collect form data
-            const formData = new FormData(this);
-            const data = {};
+            const statusMessage = document.getElementById('statusMessage');
+            const statusText = document.getElementById('statusText');
+            const statusIcon = document.getElementById('statusIcon');
             
-            // Convert FormData to regular object dengan handling checkbox multiple
-            for (let [key, value] of formData.entries()) {
-                if (data[key]) {
-                    // Jika key sudah ada, gabungkan dengan koma (untuk checkbox multiple)
-                    data[key] = data[key] + ', ' + value;
-                } else {
-                    data[key] = value;
-                }
-            }
-
-            // Pastikan field wajib ada
-            if (!data.namaIbu || !data.tanggalLahir || !data.kelahiranKe || !data.tanggalPersalinan || !data.kunjunganTanggal) {
-                statusDiv.className = 'mt-6 p-4 rounded-lg bg-red-100 text-red-800';
-                statusDiv.innerHTML = '❌ Mohon lengkapi semua field yang wajib diisi';
-                return;
-            }
-
-            console.log('Data yang akan dikirim:', data);
+            // Show loading message
+            statusMessage.className = 'mt-8 p-6 rounded-2xl status-loading';
+            statusIcon.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            statusText.textContent = 'Mengirim data ke spreadsheet...';
+            statusMessage.classList.remove('hidden');
 
             try {
-                // Method 1: POST dengan URL-encoded data (paling kompatibel dengan Google Apps Script)
-                const urlEncodedData = new URLSearchParams(data);
+                // Collect form data
+                const formData = new FormData(this);
+                const data = {};
                 
-                const response = await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: urlEncodedData,
-                    mode: 'no-cors' // Penting untuk Google Apps Script
-                });
-
-                // Karena mode no-cors, kita tidak bisa membaca response
-                // Tapi jika tidak ada error, berarti berhasil
-                statusDiv.className = 'mt-6 p-4 rounded-lg bg-green-100 text-green-800';
-                statusDiv.innerHTML = '✅ Data berhasil dikirim ke spreadsheet!<br><small>Silakan cek Google Spreadsheet Anda untuk memastikan data tersimpan.</small>';
-                
-                // Reset form setelah berhasil
-                setTimeout(() => {
-                    this.reset();
-                    statusDiv.classList.add('hidden');
-                }, 5000);
-
-            } catch (error) {
-                console.error('Error dengan method 1:', error);
-                
-                try {
-                    // Method 2: Fallback dengan FormData
-                    const response2 = await fetch(SCRIPT_URL, {
-                        method: 'POST',
-                        body: formData,
-                        mode: 'no-cors'
-                    });
-
-                    statusDiv.className = 'mt-6 p-4 rounded-lg bg-green-100 text-green-800';
-                    statusDiv.innerHTML = '✅ Data berhasil dikirim ke spreadsheet (method 2)!<br><small>Silakan cek Google Spreadsheet Anda.</small>';
-                    
-                    setTimeout(() => {
-                        this.reset();
-                        statusDiv.classList.add('hidden');
-                    }, 5000);
-
-                } catch (error2) {
-                    console.error('Error dengan method 2:', error2);
-                    
-                    try {
-                        // Method 3: Iframe method (sangat reliable untuk Google Apps Script)
-                        const iframe = document.createElement('iframe');
-                        iframe.style.display = 'none';
-                        iframe.name = 'hiddenFrame';
-                        document.body.appendChild(iframe);
-
-                        const tempForm = document.createElement('form');
-                        tempForm.method = 'POST';
-                        tempForm.action = SCRIPT_URL;
-                        tempForm.target = 'hiddenFrame';
-
-                        // Add all data as hidden inputs
-                        for (const [key, value] of Object.entries(data)) {
-                            const input = document.createElement('input');
-                            input.type = 'hidden';
-                            input.name = key;
-                            input.value = value;
-                            tempForm.appendChild(input);
+                // Convert FormData to regular object
+                for (let [key, value] of formData.entries()) {
+                    if (data[key]) {
+                        // Handle multiple values (checkboxes)
+                        if (Array.isArray(data[key])) {
+                            data[key].push(value);
+                        } else {
+                            data[key] = [data[key], value];
                         }
-
-                        document.body.appendChild(tempForm);
-                        tempForm.submit();
-
-                        // Clean up
-                        setTimeout(() => {
-                            document.body.removeChild(tempForm);
-                            document.body.removeChild(iframe);
-                        }, 2000);
-
-                        statusDiv.className = 'mt-6 p-4 rounded-lg bg-green-100 text-green-800';
-                        statusDiv.innerHTML = '✅ Data berhasil dikirim ke spreadsheet (method 3)!<br><small>Silakan cek Google Spreadsheet Anda.</small>';
-                        
-                        setTimeout(() => {
-                            this.reset();
-                            statusDiv.classList.add('hidden');
-                        }, 5000);
-
-                    } catch (error3) {
-                        console.error('Error dengan method 3:', error3);
-                        
-                        // Method 4: GET redirect sebagai last resort
-                        const params = new URLSearchParams(data);
-                        const getUrl = SCRIPT_URL + '?' + params.toString();
-                        
-                        // Buka di tab baru
-                        window.open(getUrl, '_blank', 'noopener,noreferrer');
-                        
-                        statusDiv.className = 'mt-6 p-4 rounded-lg bg-yellow-100 text-yellow-800';
-                        statusDiv.innerHTML = '⚠️ Data dikirim melalui tab baru. Silakan cek spreadsheet Anda dan tutup tab yang terbuka.';
+                    } else {
+                        data[key] = value;
                     }
                 }
+
+                // Handle checkbox groups that might have multiple values
+                const checkboxGroups = document.querySelectorAll('input[type="checkbox"]:checked');
+                const checkboxData = {};
+                checkboxGroups.forEach(checkbox => {
+                    const name = checkbox.name;
+                    if (!checkboxData[name]) {
+                        checkboxData[name] = [];
+                    }
+                    checkboxData[name].push(checkbox.value);
+                });
+
+                // Merge checkbox data
+                Object.keys(checkboxData).forEach(key => {
+                    data[key] = checkboxData[key].join(', ');
+                });
+
+                // Add timestamp
+                data.timestamp = new Date().toISOString();
+
+                // Send data to Google Apps Script
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                // Show success message
+                statusMessage.className = 'mt-8 p-6 rounded-2xl status-success';
+                statusIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                statusText.textContent = 'Data berhasil dikirim ke spreadsheet! ✅';
+                
+                // Reset form after successful submission
+                this.reset();
+                updateProgress();
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+            } catch (error) {
+                console.error('Error:', error);
+                // Show error message
+                statusMessage.className = 'mt-8 p-6 rounded-2xl status-error';
+                statusIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+                statusText.textContent = 'Terjadi kesalahan saat mengirim data. Silakan coba lagi. ❌';
             }
         });
 
-        // Show/hide additional input fields based on radio selection
-        document.addEventListener('change', function(e) {
-            if (e.target.name === 'penolongPersalinan') {
-                const lainnyaInput = document.querySelector('input[name="penolongLainnyaSebutkan"]');
-                lainnyaInput.style.display = e.target.value === 'Lainnya' ? 'inline-block' : 'none';
-            }
-            
-            if (e.target.name === 'tempatPersalinan') {
-                const lainnyaInput = document.querySelector('input[name="tempatLainnyaSebutkan"]');
-                lainnyaInput.style.display = e.target.value === 'Lainnya' ? 'inline-block' : 'none';
-            }
-            
-            if (e.target.name === 'caraPersalinan') {
-                const tindakanInput = document.querySelector('input[name="tindakanSebutkan"]');
-                tindakanInput.style.display = e.target.value === 'Tindakan' ? 'inline-block' : 'none';
-            }
-            
-            if (e.target.name === 'keadaanIbu') {
-                const lainnyaInput = document.querySelector('input[name="keadaanIbuLainnya"]');
-                lainnyaInput.style.display = e.target.value === 'Sakit - Lain-lain' ? 'inline-block' : 'none';
-            }
+        // Auto-hide status message after 8 seconds
+        function hideStatusAfterDelay() {
+            setTimeout(() => {
+                const statusMessage = document.getElementById('statusMessage');
+                if (!statusMessage.classList.contains('hidden')) {
+                    statusMessage.style.opacity = '0';
+                    setTimeout(() => {
+                        statusMessage.classList.add('hidden');
+                        statusMessage.style.opacity = '1';
+                    }, 300);
+                }
+            }, 8000);
+        }
+
+        // Call hideStatusAfterDelay whenever status is shown
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                    const statusMessage = document.getElementById('statusMessage');
+                    if (!statusMessage.classList.contains('hidden')) {
+                        hideStatusAfterDelay();
+                    }
+                }
+            });
+        });
+
+        observer.observe(document.getElementById('statusMessage'), {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+
+        // Smooth scroll for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling to form sections
+            const sections = document.querySelectorAll('.form-section');
+            sections.forEach((section, index) => {
+                section.style.animationDelay = `${index * 0.1}s`;
+            });
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'981ebe41c6e7f91e',t:'MTc1ODM0NDI1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'983868d10010dfb7',t:'MTc1ODYxMzM4OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
